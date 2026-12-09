@@ -2,12 +2,42 @@
 #include "Audio.h"
 #include <esp_task_wdt.h>
 
-#define I2S_DOUT_PIN   56
-#define I2S_BCLK_PIN   53
-#define I2S_LRC_PIN    55
-#define SD_MMC_D0_PIN  47
-#define SD_MMC_CLK_PIN 48
-#define SD_MMC_CMD_PIN 49
+#ifdef CONFIG_IDF_TARGET_ESP32
+    #define I2S_DOUT_PIN   25
+    #define I2S_BCLK_PIN   27
+    #define I2S_LRC_PIN    26
+    #define SD_MMC_D0_PIN  2
+    #define SD_MMC_CLK_PIN 14
+    #define SD_MMC_CMD_PIN 15
+#endif
+
+#ifdef CONFIG_IDF_TARGET_ESP32S3
+    #define I2S_DOUT_PIN   9
+    #define I2S_BCLK_PIN   3
+    #define I2S_LRC_PIN    1
+    #define SD_MMC_D0_PIN  11
+    #define SD_MMC_CLK_PIN 13
+    #define SD_MMC_CMD_PIN 14
+#endif
+
+#ifdef CONFIG_IDF_TARGET_ESP32S31
+    #define I2S_DOUT_PIN   56
+    #define I2S_BCLK_PIN   53
+    #define I2S_LRC_PIN    55
+    #define SD_MMC_D0_PIN  47
+    #define SD_MMC_CLK_PIN 48
+    #define SD_MMC_CMD_PIN 49
+#endif
+
+#ifdef CONFIG_IDF_TARGET_ESP32P4
+    #define I2S_DOUT_PIN   23
+    #define I2S_BCLK_PIN   24
+    #define I2S_LRC_PIN    25
+    #define SD_MMC_D0_PIN  39
+    #define SD_MMC_CLK_PIN 43
+    #define SD_MMC_CMD_PIN 44
+#endif
+
 
 Audio audio;
 Audio_SDMMC SD_MMC;
