@@ -66,7 +66,7 @@ void setup() {
     audio.setAudioTaskCore(1);
     audio.setPinout(I2S_BCLK_PIN, I2S_LRC_PIN, I2S_DOUT_PIN);
     audio.setVolume(21); // default 0...21
-    audio.connecttoFS(SD_MMC.getMountPoint(), "/audiofiles/collide.ogg", 0);
+    audio.connecttoFS(SD_MMC.getMountPoint(), "/test.mp3", 0);
     audio.settings.BT_DEV_NANE = " Pebble V3"; // name of the BT loudspeaker
     audio.settings.BT_SOURCE = true;           // enable BT
 }
