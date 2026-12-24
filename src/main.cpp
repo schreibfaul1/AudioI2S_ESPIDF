@@ -38,9 +38,6 @@
     #define SD_MMC_CMD_PIN 44
 #endif
 
-#define PASSWORD "*****"
-#define SSID     "*****"
-
 Audio       audio;
 Audio_SDMMC SD_MMC;
 Audio_WiFi  WiFi;
@@ -62,16 +59,16 @@ extern "C" void app_main() {
 void setup() {
     printf("Hallo from setup\n");
 
-    if (!WiFi.begin(SSID, PASSWORD)) printf("WiFi startup failed\n");
+    if (!WiFi.begin(WIFI_SSID, WIFI_PASS)) printf("WiFi startup failed\n");
 
-    SD_MMC.setPins(SD_MMC_CLK_PIN, SD_MMC_CMD_PIN, SD_MMC_D0_PIN);
-    if (SD_MMC.begin("/sdcard", true)) printf("SD_MMC is mounted, mountpoint: \"%s\"\n", SD_MMC.getMountPoint());
+//    SD_MMC.setPins(SD_MMC_CLK_PIN, SD_MMC_CMD_PIN, SD_MMC_D0_PIN);
+//    if (SD_MMC.begin("/sdcard", true)) printf("SD_MMC is mounted, mountpoint: \"%s\"\n", SD_MMC.getMountPoint());
 
     Audio::audio_info_callback = my_audio_info;
     audio.setAudioTaskCore(1);
     audio.setPinout(I2S_BCLK_PIN, I2S_LRC_PIN, I2S_DOUT_PIN);
     audio.setVolume(21); // default 0...21
-    audio.connecttohost("http://0n-70s.radionetz.de/0n-70s.mp3");
+    audio.connecttohost("http://play2.organlive.com:7000/320");
     //    audio.connecttoFS(SD_MMC.getMountPoint(), "/sample.mp3", 0);
     //    audio.settings.FILE_LOOP_COUNTER = 1;
     //    audio.settings.BT_DEV_NANE = " Pebble V3"; // name of the BT loudspeaker
