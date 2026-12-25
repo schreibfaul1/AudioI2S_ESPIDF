@@ -9,11 +9,6 @@
 CONFIG_COMPILER_OPTIMIZATION_PERF=y
 # ——————————————————————————————————————————————————————————————————————————————
 #
-# Arduino Configuration
-#
-CONFIG_AUTOSTART_ARDUINO=y
-# ——————————————————————————————————————————————————————————————————————————————
-#
 # Wi-Fi
 #
 CONFIG_ESP_WIFI_STATIC_RX_BUFFER_NUM=20
@@ -54,6 +49,7 @@ CONFIG_LWIP_TCPIP_TASK_PRIO=20
 CONFIG_LWIP_MAX_ACTIVE_TCP=32
 CONFIG_LWIP_MAX_LISTENING_TCP=64
 CONFIG_LWIP_TCP_RECVMBOX_SIZE=8
+CONFIG_LWIP_SO_RCVBUF=y
 CONFIG_LWIP_TCP_HIGH_SPEED_RETRANSMISSION=y
 CONFIG_LWIP_TCP_MAXRTX=12
 CONFIG_LWIP_TCP_SYNMAXRTX=6
