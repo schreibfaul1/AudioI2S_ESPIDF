@@ -1,0 +1,8 @@
+## IDF Component Manager Manifest File
+dependencies:
+  ## Optional: Minimale ESP-IDF-Version festlegen
+  idf:
+    version: ">=5.0.0"
+
+  ## Einbindung der ESP-DSP-Komponente (aktuellste kompatible Version ab 1.8.0)
+  espressif/esp-dsp: "^1.8.0"
